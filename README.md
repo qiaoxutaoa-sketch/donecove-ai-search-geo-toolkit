@@ -1,10 +1,34 @@
 # DoneCove AI Search (GEO), Crawler Governance & Web Data Toolkit
 
-Open-source developer toolkit, official WordPress plugin, and production Pay-Per-Event Apify Actors built by **DoneCove** (`https://donecove.com`).
+Zero-dependency open-source CLI auditor, official WordPress plugin, and 8 production Pay-Per-Event Apify Actors built by **DoneCove** (`https://donecove.com`).
 
 - **Live Web Auditor & Fix Pack Compiler**: https://geo.donecove.com
+- **All 8 Apify Actors Directory**: https://geo.donecove.com/actors
 - **Official WordPress Plugin**: https://wordpress.org/plugins/donecove-ai-crawler-geo-manager/
 - **Apify Store Profile**: https://apify.com/donecove
+
+---
+
+## Quick Start: Run the Zero-Dependency GEO CLI (Node.js 18+)
+
+Audit any public domain's 10-bot AI crawler `robots.txt` matrix (RFC 9309), `/llms.txt` spec compliance, `/llms-full.txt`, canonical tags, and JSON-LD structured data locally with zero `npm install` dependencies:
+
+```bash
+git clone https://github.com/qiaoxutaoa-sketch/donecove-ai-search-geo-toolkit.git
+cd donecove-ai-search-geo-toolkit
+
+# Run a live AI Search & Crawler audit
+node bin/geo-audit.mjs https://geo.donecove.com
+
+# Output machine-readable JSON for CI/CD checks
+node bin/geo-audit.mjs https://example.com --json
+
+# Print a recommended 3-tier AI crawler robots.txt policy
+node bin/geo-audit.mjs --generate-robots https://example.com
+
+# Run built-in unit tests
+node --test test/cli.test.mjs
+```
 
 ---
 
@@ -37,6 +61,8 @@ Zero-browser, 256 MB RAM Node.js Actors with `$0.00` start fees and transparent 
 
 | Actor | Use Case | Base Pricing (PPE) | Store URL |
 | :--- | :--- | :--- | :--- |
+| **Y Combinator Companies & Startups Scraper** | Filter 6,400+ YC companies by batch (W26/S25/W25), industry, hiring status & team size | `$0.50 / 1,000 companies` | https://apify.com/donecove/yc-companies-startups-scraper |
+| **Shopify Products & Discount Price Scraper** | Extract SKU catalog, min/max variant prices, compare-at discounts & stock flags | `$0.50 / 1,000 products` | https://apify.com/donecove/shopify-products-price-catalog-scraper |
 | **Apple App Store Reviews Scraper** | Extract iOS App Store reviews, star ratings, versions & sentiment across 150+ storefronts | `$0.50 / 1,000 reviews` | https://apify.com/donecove/apple-app-store-reviews-scraper |
 | **Shopify Store Leads & Catalog Enricher** | Extract store theme, currency, `/products.json` prices, installed apps, verified emails & socials | `$0.004 / store` | https://apify.com/donecove/shopify-store-leads-catalog-enricher |
 | **B2B SaaS Pricing & Contact Enricher** | Detect SaaS pricing tier, free trial/freemium, verified emails, socials & tech stack | `$0.004 / company` | https://apify.com/donecove/b2b-saas-pricing-contact-enricher |
