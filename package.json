@@ -1,0 +1,34 @@
+{
+  "name": "donecove-ai-search-geo-toolkit",
+  "version": "1.1.0",
+  "description": "Zero-dependency CLI to audit AI crawler robots.txt rules (RFC 9309), llms.txt compliance, JSON-LD schema, and GEO readiness.",
+  "type": "module",
+  "bin": {
+    "donecove-geo-audit": "./bin/geo-audit.mjs"
+  },
+  "scripts": {
+    "audit": "node ./bin/geo-audit.mjs",
+    "test": "node --test ./test/cli.test.mjs"
+  },
+  "keywords": [
+    "llms-txt",
+    "geo",
+    "ai-search",
+    "robots-txt",
+    "seo",
+    "chatgpt-search",
+    "perplexity",
+    "apify",
+    "wordpress"
+  ],
+  "homepage": "https://geo.donecove.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qiaoxutaoa-sketch/donecove-ai-search-geo-toolkit.git"
+  },
+  "author": "DoneCove (https://donecove.com)",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
