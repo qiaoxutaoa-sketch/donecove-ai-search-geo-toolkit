@@ -338,38 +338,84 @@ function formatTextReport(result) {
   return lines.join('\n');
 }
 
+export function evaluateCiGate(result, options = {}) {
+  const failures = [];
+  const failUnder = options.failUnder;
+  if (typeof failUnder === 'number' && !Number.isNaN(failUnder) && result.score < failUnder) {
+    failures.push(`Score ${result.score}/100 is below --fail-under ${failUnder}`);
+  }
+  if (options.strictSearchBots) {
+    const blocked = (result.robots?.matrix || []).filter((b) => b.role === 'search' && b.status === 'BLOCK');
+    if (blocked.length > 0) {
+      failures.push(`AI search crawlers blocked: ${blocked.map((b) => b.bot).join(', ')}`);
+    }
+  }
+  return { passed: failures.length === 0, failures };
+}
+
+function parseCliArgs(args) {
+  let target = null;
+  let asJson = false;
+  let generateRobots = false;
+  let strictSearchBots = false;
+  let failUnder = null;
+
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === '--json') asJson = true;
+    else if (arg === '--generate-robots') generateRobots = true;
+    else if (arg === '--strict-search-bots') strictSearchBots = true;
+    else if (arg === '--fail-under' && i + 1 < args.length) {
+      failUnder = Number(args[++i]);
+    } else if (arg.startsWith('--fail-under=')) {
+      failUnder = Number(arg.slice('--fail-under='.length));
+    } else if (!arg.startsWith('--') && !target) {
+      target = arg;
+    }
+  }
+  return { target, asJson, generateRobots, strictSearchBots, failUnder };
+}
+
 async function main() {
   const args = process.argv.slice(2);
   if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
     console.log([
-      'DoneCove AI Search (GEO) CLI Auditor v1.1.0',
+      'DoneCove AI Search (GEO) CLI Auditor v1.2.0',
       '',
       'Usage:',
-      '  node bin/geo-audit.mjs <url> [--json]',
+      '  node bin/geo-audit.mjs <url> [--json] [--fail-under <0-100>] [--strict-search-bots]',
       '  node bin/geo-audit.mjs --generate-robots [https://your-site.com]',
       '',
       'Examples:',
       '  node bin/geo-audit.mjs https://geo.donecove.com',
+      '  node bin/geo-audit.mjs https://example.com --fail-under 80 --strict-search-bots',
       '  node bin/geo-audit.mjs https://example.com --json',
     ].join('\n'));
     return;
   }
 
-  if (args.includes('--generate-robots')) {
-    const urlArg = args.find((a) => !a.startsWith('--')) || 'https://example.com';
-    console.log(generateRecommendedRobotsTxt(urlArg));
+  const opts = parseCliArgs(args);
+  if (opts.generateRobots) {
+    console.log(generateRecommendedRobotsTxt(opts.target || 'https://example.com'));
     return;
   }
 
-  const target = args.find((a) => !a.startsWith('--'));
-  const asJson = args.includes('--json');
-  if (!target) {
+  if (!opts.target) {
     console.error('Error: Please provide a target URL.');
     process.exit(1);
   }
 
-  const result = await runAudit(target);
-  console.log(asJson ? JSON.stringify(result, null, 2) : formatTextReport(result));
+  const result = await runAudit(opts.target);
+  console.log(opts.asJson ? JSON.stringify(result, null, 2) : formatTextReport(result));
+
+  const gate = evaluateCiGate(result, {
+    failUnder: opts.failUnder,
+    strictSearchBots: opts.strictSearchBots,
+  });
+  if (!gate.passed) {
+    console.error(`CI_GATE_FAILED: ${gate.failures.join('; ')}`);
+    process.exit(1);
+  }
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
