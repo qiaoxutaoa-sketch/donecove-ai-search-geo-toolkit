@@ -1,6 +1,6 @@
 {
   "name": "donecove-ai-search-geo-toolkit",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Zero-dependency CLI to audit AI crawler robots.txt rules (RFC 9309), llms.txt compliance, JSON-LD schema, and GEO readiness.",
   "type": "module",
   "bin": {
