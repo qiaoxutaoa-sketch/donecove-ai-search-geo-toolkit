@@ -20,6 +20,9 @@ cd donecove-ai-search-geo-toolkit
 # Run a live AI Search & Crawler audit
 node bin/geo-audit.mjs https://geo.donecove.com
 
+# Enforce CI/CD quality gate (non-zero exit if score < 80 or AI search bots blocked)
+node bin/geo-audit.mjs https://example.com --fail-under 80 --strict-search-bots
+
 # Output machine-readable JSON for CI/CD checks
 node bin/geo-audit.mjs https://example.com --json
 
@@ -28,6 +31,24 @@ node bin/geo-audit.mjs --generate-robots https://example.com
 
 # Run built-in unit tests
 node --test test/cli.test.mjs
+```
+
+### Add as a GitHub Actions CI/CD Guardrail
+
+Prevent accidental `robots.txt` or `/llms.txt` regressions on every release:
+
+```yaml
+name: AI Search GEO Guardrail
+on: [push, workflow_dispatch]
+jobs:
+  geo-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: git clone --depth 1 https://github.com/qiaoxutaoa-sketch/donecove-ai-search-geo-toolkit.git /tmp/geo-cli
+      - run: node /tmp/geo-cli/bin/geo-audit.mjs https://your-production-domain.com --fail-under 80 --strict-search-bots
 ```
 
 ---
