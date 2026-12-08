@@ -5,6 +5,7 @@ import {
   inspectLlmsTxt,
   inspectHtmlMetadata,
   generateRecommendedRobotsTxt,
+  evaluateCiGate,
   runAudit,
 } from '../bin/geo-audit.mjs';
 
@@ -77,4 +78,16 @@ test('runAudit computes deterministic score with mocked responses', async () => 
   assert.equal(result.findings.length, 0);
   assert.ok(generateRecommendedRobotsTxt('https://demo.example').includes('User-agent: OAI-SearchBot'));
   assert.deepEqual(inspectHtmlMetadata('<script type="application/ld+json">{"@type":"WebSite"}</script>').schemaTypes, ['WebSite']);
+});
+
+test('evaluateCiGate enforces --fail-under score threshold and --strict-search-bots', () => {
+  const lowScore = { score: 65, robots: { matrix: [{ bot: 'OAI-SearchBot', role: 'search', status: 'BLOCK' }] } };
+  const failRes = evaluateCiGate(lowScore, { failUnder: 80, strictSearchBots: true });
+  assert.equal(failRes.passed, false);
+  assert.equal(failRes.failures.length, 2);
+
+  const okSite = { score: 95, robots: { matrix: [{ bot: 'OAI-SearchBot', role: 'search', status: 'ALLOW' }] } };
+  const passRes = evaluateCiGate(okSite, { failUnder: 80, strictSearchBots: true });
+  assert.equal(passRes.passed, true);
+  assert.equal(passRes.failures.length, 0);
 });
