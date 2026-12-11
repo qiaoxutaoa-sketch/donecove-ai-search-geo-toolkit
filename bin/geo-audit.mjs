@@ -380,7 +380,7 @@ async function main() {
   const args = process.argv.slice(2);
   if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
     console.log([
-      'DoneCove AI Search (GEO) CLI Auditor v1.2.0',
+      'DoneCove AI Search (GEO) CLI Auditor v1.3.0',
       '',
       'Usage:',
       '  node bin/geo-audit.mjs <url> [--json] [--fail-under <0-100>] [--strict-search-bots]',

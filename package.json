@@ -1,14 +1,16 @@
 {
   "name": "donecove-ai-search-geo-toolkit",
-  "version": "1.2.0",
-  "description": "Zero-dependency CLI to audit AI crawler robots.txt rules (RFC 9309), llms.txt compliance, JSON-LD schema, and GEO readiness.",
+  "version": "1.3.0",
+  "description": "Zero-dependency CLI, local MCP Server, and Agent Skill to audit AI crawler robots.txt rules (RFC 9309), llms.txt compliance, JSON-LD schema, and GEO readiness.",
   "type": "module",
   "bin": {
-    "donecove-geo-audit": "./bin/geo-audit.mjs"
+    "donecove-geo-audit": "./bin/geo-audit.mjs",
+    "donecove-geo-mcp": "./bin/geo-mcp.mjs"
   },
   "scripts": {
     "audit": "node ./bin/geo-audit.mjs",
-    "test": "node --test ./test/cli.test.mjs"
+    "mcp": "node ./bin/geo-mcp.mjs",
+    "test": "node --test ./test/cli.test.mjs ./test/mcp.test.mjs"
   },
   "keywords": [
     "llms-txt",
@@ -16,6 +18,9 @@
     "ai-search",
     "robots-txt",
     "seo",
+    "mcp",
+    "mcp-server",
+    "agent-skill",
     "chatgpt-search",
     "perplexity",
     "apify",

@@ -1,6 +1,6 @@
 # DoneCove AI Search (GEO), Crawler Governance & Web Data Toolkit
 
-Zero-dependency open-source CLI auditor, official WordPress plugin, and 8 production Pay-Per-Event Apify Actors built by **DoneCove** (`https://donecove.com`).
+Zero-dependency open-source CLI auditor, local MCP Server (`stdio`), Agent Skill (`SKILL.md`), official WordPress plugin, and 8 production Pay-Per-Event Apify Actors built by **DoneCove** (`https://geo.donecove.com`).
 
 - **Live Web Auditor & Fix Pack Compiler**: https://geo.donecove.com
 - **All 8 Apify Actors Directory**: https://geo.donecove.com/actors
@@ -29,8 +29,29 @@ node bin/geo-audit.mjs https://example.com --json
 # Print a recommended 3-tier AI crawler robots.txt policy
 node bin/geo-audit.mjs --generate-robots https://example.com
 
-# Run built-in unit tests
-node --test test/cli.test.mjs
+# Run built-in CLI + MCP unit tests
+npm test
+```
+
+### Run as a Local MCP Server (Zero Dependencies, No API Key)
+
+Connect Claude Desktop, Cursor, Codex, or any MCP client directly to `bin/geo-mcp.mjs` (`stdio` JSON-RPC 2.0). Exposes 3 local tools: `audit_geo_readiness`, `evaluate_robots_txt`, and `generate_ai_robots_txt`.
+
+```json
+{
+  "mcpServers": {
+    "donecove-geo": {
+      "command": "node",
+      "args": ["/path/to/donecove-ai-search-geo-toolkit/bin/geo-mcp.mjs"]
+    }
+  }
+}
+```
+
+### Install as an Agent Skill (`SKILL.md`)
+
+```bash
+npx skills add qiaoxutaoa-sketch/donecove-ai-search-geo-toolkit
 ```
 
 ### Add as a GitHub Actions CI/CD Guardrail
