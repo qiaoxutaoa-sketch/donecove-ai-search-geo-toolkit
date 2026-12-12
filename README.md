@@ -54,6 +54,26 @@ Connect Claude Desktop, Cursor, Codex, or any MCP client directly to `bin/geo-mc
 npx skills add qiaoxutaoa-sketch/donecove-ai-search-geo-toolkit
 ```
 
+### Hosted HTTP API (No Install, Apify Server Actors)
+
+Need the same checks from n8n, Make, Zapier, a backend, or a remote agent without running Node locally? Three hosted endpoints answer synchronously over plain HTTP. They run on Apify Server Actors (Standby mode): `$0.00` start fee, pay-per-result, and Apify's free `$5/month` credit covers roughly 1,000+ calls. Use your own Apify API token as a Bearer header.
+
+```bash
+# 1. AI search (GEO) audit: score, 10-bot robots.txt matrix, llms.txt, JSON-LD ($0.005 per domain)
+curl -H "Authorization: Bearer $APIFY_TOKEN" \
+  "https://donecove--ai-search-llms-txt-geo-auditor.apify.actor/?url=https://stripe.com&includeGeneratedFiles=false"
+
+# 2. Compile any site into a spec-compliant llms.txt ($0.002 per page)
+curl -H "Authorization: Bearer $APIFY_TOKEN" \
+  "https://donecove--website-to-markdown-llms-txt-compiler.apify.actor/llms.txt?url=https://your-site.com&maxPages=10"
+
+# 3. B2B SaaS pricing model, contacts, and tech stack for a domain ($0.004 per company)
+curl -H "Authorization: Bearer $APIFY_TOKEN" \
+  "https://donecove--b2b-saas-pricing-contact-enricher.apify.actor/?domain=linear.app"
+```
+
+Each endpoint also accepts `POST` with a JSON body for batches of up to 10 targets. Get a free token at https://console.apify.com/settings/integrations.
+
 ### Add as a GitHub Actions CI/CD Guardrail
 
 Prevent accidental `robots.txt` or `/llms.txt` regressions on every release:
