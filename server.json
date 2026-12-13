@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qiaoxutaoa-sketch/donecove-geo-audit-mcp",
+  "title": "DoneCove AI Search (GEO) & llms.txt Auditor",
+  "description": "Audit AI crawler robots.txt, /llms.txt, and JSON-LD GEO readiness via remote Streamable-HTTP MCP.",
+  "websiteUrl": "https://geo.donecove.com",
+  "repository": {
+    "url": "https://github.com/qiaoxutaoa-sketch/donecove-ai-search-geo-toolkit",
+    "source": "github"
+  },
+  "version": "1.4.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://donecove--ai-search-llms-txt-geo-auditor.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API Bearer token (format: Bearer apify_api_...). Free $5/month Apify credit covers ~1,000 audits.",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "Bearer apify_api_YOUR_TOKEN"
+        }
+      ]
+    }
+  ]
+}

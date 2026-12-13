@@ -3,6 +3,8 @@
 Zero-dependency open-source CLI auditor, local MCP Server (`stdio`), Agent Skill (`SKILL.md`), official WordPress plugin, and 8 production Pay-Per-Event Apify Actors built by **DoneCove** (`https://geo.donecove.com`).
 
 - **Live Web Auditor & Fix Pack Compiler**: https://geo.donecove.com
+- **Remote Streamable-HTTP MCP Endpoint**: `https://donecove--ai-search-llms-txt-geo-auditor.apify.actor/mcp`
+- **Listed on mcpservers.org**: https://mcpservers.org/servers/qiaoxutaoa-sketch/donecove-ai-search-geo-toolkit
 - **All 8 Apify Actors Directory**: https://geo.donecove.com/actors
 - **Official WordPress Plugin**: https://wordpress.org/plugins/donecove-ai-crawler-geo-manager/
 - **Apify Store Profile**: https://apify.com/donecove
@@ -43,6 +45,24 @@ Connect Claude Desktop, Cursor, Codex, or any MCP client directly to `bin/geo-mc
     "donecove-geo": {
       "command": "node",
       "args": ["/path/to/donecove-ai-search-geo-toolkit/bin/geo-mcp.mjs"]
+    }
+  }
+}
+```
+
+### Connect to the Hosted Remote MCP Server (Streamable-HTTP, No Local Install)
+
+Connect VS Code, Cursor, Claude, or any MCP Streamable-HTTP client directly to our hosted Apify Server Actor (`$0.00` start fee, `$0.005` per audited domain; Apify's free `$5/month` credit covers ~1,000 audits):
+
+```json
+{
+  "mcpServers": {
+    "donecove-geo-remote": {
+      "type": "http",
+      "url": "https://donecove--ai-search-llms-txt-geo-auditor.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
     }
   }
 }
