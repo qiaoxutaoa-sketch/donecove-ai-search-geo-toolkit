@@ -17,7 +17,7 @@ import {
 
 export const SERVER_INFO = {
   name: 'donecove-geo-mcp',
-  version: '1.4.0',
+  version: '1.4.1',
 };
 
 export const PROTOCOL_VERSION = '2024-11-05';

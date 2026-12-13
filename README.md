@@ -50,19 +50,27 @@ Connect Claude Desktop, Cursor, Codex, or any MCP client directly to `bin/geo-mc
 }
 ```
 
-### Connect to the Hosted Remote MCP Server (Streamable-HTTP, No Local Install)
+### Connect to the Hosted Remote MCP Servers (Official MCP Registry, Streamable-HTTP)
 
-Connect VS Code, Cursor, Claude, or any MCP Streamable-HTTP client directly to our hosted Apify Server Actor (`$0.00` start fee, `$0.005` per audited domain; Apify's free `$5/month` credit covers ~1,000 audits):
+All 3 DoneCove remote MCP servers are published in the official MCP Registry (`https://registry.modelcontextprotocol.io/v0.1/servers?search=donecove`) and accept standard Streamable-HTTP JSON-RPC 2.0 calls with `$0.00` start fee (Apify's free `$5/month` credit covers ~1,000-2,500 calls):
 
 ```json
 {
   "mcpServers": {
-    "donecove-geo-remote": {
+    "donecove-geo-audit": {
       "type": "http",
       "url": "https://donecove--ai-search-llms-txt-geo-auditor.apify.actor/mcp",
-      "headers": {
-        "Authorization": "Bearer ${APIFY_TOKEN}"
-      }
+      "headers": { "Authorization": "Bearer ${APIFY_TOKEN}" }
+    },
+    "donecove-llms-txt-compiler": {
+      "type": "http",
+      "url": "https://donecove--website-to-markdown-llms-txt-compiler.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer ${APIFY_TOKEN}" }
+    },
+    "donecove-b2b-saas-enricher": {
+      "type": "http",
+      "url": "https://donecove--b2b-saas-pricing-contact-enricher.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer ${APIFY_TOKEN}" }
     }
   }
 }

@@ -8,7 +8,13 @@
     "url": "https://github.com/qiaoxutaoa-sketch/donecove-ai-search-geo-toolkit",
     "source": "github"
   },
-  "version": "1.4.0",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/qiaoxutaoa-sketch/donecove-ai-search-geo-toolkit/main/assets/geo-icon.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "version": "1.4.1",
   "remotes": [
     {
       "type": "streamable-http",

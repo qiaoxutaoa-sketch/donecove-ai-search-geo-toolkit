@@ -125,7 +125,7 @@ test('MCP stdio subprocess answers live JSON-RPC messages over stdin/stdout', as
   });
 
   assert.equal(responses[0].id, 10);
-  assert.equal(responses[0].result.serverInfo.version, '1.4.0');
+  assert.equal(responses[0].result.serverInfo.version, '1.4.1');
   assert.equal(responses[1].id, 11);
   assert.equal(responses[1].result.tools.length, 3);
 });

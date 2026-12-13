@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qiaoxutaoa-sketch/donecove-llms-txt-compiler-mcp",
+  "title": "DoneCove Website to Markdown & llms.txt Compiler",
+  "description": "Compile websites into clean RAG Markdown, /llms.txt, and /llms-full.txt via remote MCP.",
+  "websiteUrl": "https://apify.com/donecove/website-to-markdown-llms-txt-compiler",
+  "repository": {
+    "url": "https://github.com/qiaoxutaoa-sketch/donecove-ai-search-geo-toolkit",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/qiaoxutaoa-sketch/donecove-ai-search-geo-toolkit/main/assets/markdown-icon.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "version": "1.4.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://donecove--website-to-markdown-llms-txt-compiler.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API Bearer token (format: Bearer apify_api_...). Free $5/month Apify credit covers ~2,500 compiled pages.",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "Bearer apify_api_YOUR_TOKEN"
+        }
+      ]
+    }
+  ]
+}
