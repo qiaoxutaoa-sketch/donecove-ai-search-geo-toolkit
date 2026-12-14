@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qiaoxutaoa-sketch/donecove-wcag-accessibility-mcp",
+  "title": "DoneCove EAA & WCAG 2.2 Accessibility Auditor",
+  "description": "Audit web pages for EU Accessibility Act (EAA), WCAG 2.2 defects, and security headers via MCP.",
+  "websiteUrl": "https://apify.com/donecove/eaa-wcag-accessibility-compliance-auditor",
+  "repository": {
+    "url": "https://github.com/qiaoxutaoa-sketch/donecove-ai-search-geo-toolkit",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/qiaoxutaoa-sketch/donecove-ai-search-geo-toolkit/main/assets/wcag-icon.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "version": "1.4.2",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://donecove--eaa-wcag-accessibility-compliance-auditor.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API Bearer token (format: Bearer apify_api_...). Free $5/month Apify credit covers ~1,600 URL audits.",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "Bearer apify_api_YOUR_TOKEN"
+        }
+      ]
+    }
+  ]
+}

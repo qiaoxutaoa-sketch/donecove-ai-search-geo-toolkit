@@ -51,9 +51,10 @@ jobs:
       - name: Login to MCP Registry via GitHub OIDC
         run: ./mcp-publisher login github-oidc
 
-      - name: Publish all 3 DoneCove remote MCP servers to official MCP Registry
+      - name: Publish all 4 DoneCove remote MCP servers to official MCP Registry
         run: |
           set -euo pipefail
           ./mcp-publisher publish --skip-existing server.json
           ./mcp-publisher publish --skip-existing mcp/llms-compiler.server.json
           ./mcp-publisher publish --skip-existing mcp/b2b-saas-enricher.server.json
+          ./mcp-publisher publish --skip-existing mcp/wcag-accessibility.server.json
